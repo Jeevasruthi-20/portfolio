@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+/* ─── Tailwind v4 Theme Tokens ─────────────────────────────────── */
+@theme inline {
+  --color-obsidian: #120b08;
+  --color-mahogany: #22140d;
+  --color-espresso: #1a100b;
+  --color-gold: #dfbf98;
+  --color-gold-deep: #b98f61;
+  --color-copper: #9c4b27;
+  --color-ivory: #f4ece3;
+  --color-sand: #c4b2a1;
+  --color-taupe: #8f7d6e;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+/* ─── CSS Variables ─────────────────────────────────────────────── */
+:root {
+  --bg-obsidian: #120b08;
+  --bg-mahogany: #22140d;
+  --bg-card: #1a100b;
+  --bg-card-alt: #2a1a11;
+  --gold: #dfbf98;
+  --gold-deep: #b98f61;
+  --copper: #9c4b27;
+  --ivory: #f4ece3;
+  --sand: #c4b2a1;
+  --taupe: #8f7d6e;
+  --border-gold: rgba(223, 191, 152, 0.16);
+  --border-gold-strong: rgba(223, 191, 152, 0.36);
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Global Base ───────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #120b08; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dfbf98, #9c4b27);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: #dfbf98; }
+
+/* ─── Selection ─────────────────────────────────────────────────── */
+::selection {
+  background: rgba(223, 191, 152, 0.28);
+  color: #f4ece3;
+}
+
+/* ─── Editorial Typography Helpers ──────────────────────────────── */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.section-padding {
+  padding: 112px 0;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  color: var(--ivory);
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.editorial-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(223, 191, 152, 0.35) 50%,
+    transparent 100%
+  );
+}
+
+/* ─── Editorial Buttons ─────────────────────────────────────────── */
+.btn-editorial-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: #160e0a;
+  padding: 0.9rem 1.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--gold);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.btn-editorial-primary:hover {
+  background: #ebd0ad;
+  border-color: #ebd0ad;
+  box-shadow: 0 12px 32px rgba(223, 191, 152, 0.22);
+  transform: translateY(-1px);
+}
+
+.btn-editorial-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--ivory);
+  padding: 0.9rem 1.85rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid rgba(223, 191, 152, 0.38);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.btn-editorial-outline:hover {
+  background: rgba(223, 191, 152, 0.1);
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-1px);
+}
+
+/* ─── Editorial Surface Cards ───────────────────────────────────── */
+.editorial-card {
+  background: rgba(26, 16, 11, 0.78);
+  border: 1px solid var(--border-gold);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+.editorial-card:hover {
+  border-color: var(--border-gold-strong);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+}
+
+/* ─── Subtle Film Grain Texture ─────────────────────────────────── */
+.editorial-grain {
+  background-image: radial-gradient(rgba(223, 191, 152, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
